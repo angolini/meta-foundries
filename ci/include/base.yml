@@ -7,10 +7,10 @@ repos:
       .:
 
 local_conf_header:
-  virtualization: |
+  foundries-virtualization: |
     SKIP_META_VIRT_SANITY_CHECK = "1"
 
-  base: |
+  foundries-base: |
     CONF_VERSION = "2"
     # Add size metadata to OSTree commit objects, allowing update size estimation
     EXTRA_OSTREE_COMMIT += "--generate-sizes"
