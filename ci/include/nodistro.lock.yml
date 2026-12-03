@@ -1,19 +1,19 @@
-# wrynose 6.0.4: bitbake and openembedded-core at the yocto-6.0.4 tags,
+# wrynose 6.0.5: bitbake and openembedded-core at the yocto-6.0.5 tags,
 # the layers without a release tag at the tip of their wrynose branch on
-# 2026-10-22. kas lock --update drops this comment; restore it on a bump.
+# 2026-12-03. kas lock --update drops this comment; restore it on a bump.
 header:
   version: 14
 overrides:
   repos:
     bitbake:
-      commit: 51fd94a67fa17650a9ff623492005972bbc7d26f
+      commit: 6e260eb6ab1631607ea414d9ff8ede1155faa5d9
     openembedded-core:
-      commit: 0f03c732a0a2d0506b41b1abe60b3f368b2300dc
+      commit: 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f
     meta-openembedded:
-      commit: f28a144aa0a0ae05ca2ee91e1aef6aa05f6a12db
+      commit: e720cf76b3437f106682805e21e9dfcd0558d6ea
     meta-updater:
-      commit: 58079ac04ea93cf358d83ff0e69bbdd48c52e8f8
+      commit: 748e8c13a524d3f67d09a31d2897910b1146a2c5
     meta-virtualization:
-      commit: 18d58082b2458cf85438ac6e0f2f1fd0153318cb
+      commit: 964b5c0f2bc99659767faa0a2f5d002c2da4ed13
     meta-arm:
       commit: 673e8d7c5dcd14de58092eb73e6ecc5eee5c1735
