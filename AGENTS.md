@@ -70,6 +70,11 @@ CI build composition pattern:
 
 Each machine file includes `ci/include/base.yml`, so a single argument is enough.
 
+`ci/` is internal to this layer's CI and carries no compatibility promise.
+Distros and other layers enable the components through the configuration
+fragments in `conf/fragments/` (`OE_FRAGMENTS += "meta-foundries/<name>"`),
+which `ci/include/base.yml` enables the same way.
+
 Example:
 
 ```sh
