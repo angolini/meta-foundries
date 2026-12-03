@@ -68,7 +68,9 @@ mkdir -p "${DL_DIR}" "${SSTATE_DIR}" "${KAS_WORK_DIR}"
 CI build composition pattern:
 `ci/<machine>.yml`
 
-Each machine file includes `ci/include/base.yml`, so a single argument is enough.
+Each machine file includes `ci/include/base.yml`, the Foundries components, and
+`ci/include/dev.yml`, the development login and image settings, so a single
+argument is enough.
 
 `ci/` is internal to this layer's CI and carries no compatibility promise.
 Distros and other layers enable the components through the configuration
