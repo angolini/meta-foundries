@@ -82,6 +82,25 @@ needed and does not have to be enabled in BBLAYERS.
 
 Run 'bitbake-layers add-layer meta-foundries'
 
+The layer installs nothing on its own. Enable the components with the
+configuration fragments it ships, from the distro configuration or
+`local.conf`:
+
+```text
+OE_FRAGMENTS += "meta-foundries/platform meta-foundries/containers meta-foundries/network"
+```
+
+or one at a time with `bitbake-config-build enable-fragment`:
+
+| Fragment | Enables |
+|----------|---------|
+| `meta-foundries/platform` | The OTA client, registration tool and configuration daemon |
+| `meta-foundries/containers` | The compose-app manager, plus the Docker engine when meta-virtualization is present |
+| `meta-foundries/network` | NetworkManager as the only manager of the network links |
+
+`bitbake-config-build list-fragments` describes each one. The distro has to
+add `sota` to `DISTRO_FEATURES` as well.
+
 ## Contributing
 
 Please submit any patches against the `meta-foundries` layer by using the
