@@ -10,6 +10,14 @@ local_conf_header:
     # the sstate another run built.
     BB_SIGNATURE_HANDLER = "OEBasicHash"
 
+  rm-work: |
+    # Runners carry only sstate and downloads between jobs, so the work
+    # directories are disposable.
+    INHERIT += "rm_work"
+    # containerd builds a Go module cache under its own GOPATH in ${S}, and Go
+    # leaves those directories read-only, so do_rm_work cannot unlink them.
+    RM_WORK_EXCLUDE += "containerd"
+
   parallelism: |
     # Size the build for the runners' memory rather than their core count.
     #
