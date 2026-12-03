@@ -22,17 +22,3 @@ local_conf_header:
   fio-device-register: |
     LMP_FACTORY_TAG ?= "master"
     OS_RELEASE_FIELDS:append = " LMP_FACTORY_TAG"
-
-  dev-empty-password: |
-    OE_FRAGMENTS += "core/yocto/root-login-with-empty-password"
-    EXTRA_IMAGE_FEATURES += "serial-autologin-root"
-
-  dev-user: |
-    # Development login only: foundries / fio. The hash is sha512crypt of
-    # the literal password, reproducible with
-    #   openssl passwd -6 -salt FioDev01 fio
-    INHERIT += "extrausers"
-    EXTRA_USERS_PARAMS = "useradd -p '\$6\$FioDev01\$meHdt5WjS8H/83Z4LA1E.cQpF30ztvYoBW8zm9T684PEiLH9Q.nBFWoRn/r.v/Ph/OUdWkVKZBGn9zmu7aySv.' foundries;"
-
-  dev-rootfs-space: |
-    IMAGE_ROOTFS_EXTRA_SPACE = "307200"

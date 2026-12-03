@@ -7,6 +7,7 @@ header:
     - repo: meta-qcom-arduino
       file: ci/qcom-distro.yml
     - ci/include/base.yml
+    - ci/include/dev.yml
 
 distro: qcom-distro-sota
 target: core-image-full-cmdline
