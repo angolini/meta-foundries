@@ -97,6 +97,7 @@ or one at a time with `bitbake-config-build enable-fragment`:
 | `meta-foundries/platform` | The OTA client, registration tool and configuration daemon |
 | `meta-foundries/containers` | The compose-app manager, plus the Docker engine when meta-virtualization is present |
 | `meta-foundries/network` | NetworkManager as the only manager of the network links |
+| `meta-foundries/foundries-sanity` | Parse-time checks of the configuration above; the CI of this layer enables it |
 
 `bitbake-config-build list-fragments` describes each one. The distro has to
 add `sota` to `DISTRO_FEATURES` as well.
