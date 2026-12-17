@@ -100,6 +100,7 @@ or one at a time with `bitbake-config-build enable-fragment`:
 | `meta-foundries/network` | NetworkManager as the only manager of the network links |
 | `meta-foundries/foundries-sota-client` | aktualizr-lite as `SOTA_CLIENT`; without it, meta-updater's aktualizr default applies |
 | `meta-foundries/foundries-compose-app-manager` | composectl as `COMPOSE_APP_MANAGER`; without it, the variable is empty |
+| `meta-foundries/foundries-sanity` | Parse-time checks of the configuration above; the CI of this layer enables it |
 
 `bitbake-config-build list-fragments` describes each one. The distro has to
 add `sota` to `DISTRO_FEATURES` as well.
