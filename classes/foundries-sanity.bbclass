@@ -8,10 +8,7 @@
 # FOUNDRIES_REQUIRED_VARS.
 # Warnings: a variable listed in FOUNDRIES_WARN_IF_UNSET is undefined.
 #
-# Enabled globally from conf/layer.conf with INHERIT += "foundries-sanity".
-# FOUNDRIES_SANITY_SKIP = "1" disables the checks for bring-up builds.
-
-FOUNDRIES_SANITY_SKIP ?= "0"
+# Enabled by the meta-foundries/foundries-sanity configuration fragment.
 
 # Variables that raise an error when empty.
 FOUNDRIES_REQUIRED_VARS ?= "SOTA_CLIENT COMPOSE_APP_MANAGER"
@@ -24,10 +21,6 @@ foundries_sanity_eventhandler[eventmask] = "bb.event.ConfigParsed"
 
 python foundries_sanity_eventhandler() {
     d = e.data
-
-    if d.getVar('FOUNDRIES_SANITY_SKIP') == '1':
-        bb.warn("foundries-sanity: checks skipped (FOUNDRIES_SANITY_SKIP=1)")
-        return
 
     errors = []
 

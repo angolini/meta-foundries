@@ -15,3 +15,6 @@ local_conf_header:
 
   dev-rootfs-space: |
     IMAGE_ROOTFS_EXTRA_SPACE = "307200"
+
+  dev-sanity: |
+    OE_FRAGMENTS += "meta-foundries/foundries-sanity"
