@@ -3,7 +3,7 @@ header:
 
 local_conf_header:
   dev-empty-password: |
-    OE_FRAGMENTS += "core/yocto/root-login-with-empty-password"
+    OE_FRAGMENTS += "oe-core/yocto/root-login-with-empty-password"
     EXTRA_IMAGE_FEATURES += "serial-autologin-root"
 
   dev-user: |

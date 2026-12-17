@@ -164,7 +164,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             git fetch -q --no-tags --depth=1 origin "$BASE_SHA"
             git diff --name-only "$BASE_SHA" HEAD |
-              grep -qE '^(recipes-|classes/|dynamic-layers/|conf/|ci/|tests/qemu-ota/|\.github/(actions/qemu-ota-tests/|workflows/kas-build\.yml))' ||
+              grep -qE '^(recipes-|classes/|dynamic-recipes/|conf/|ci/|tests/qemu-ota/|\.github/(actions/qemu-ota-tests/|workflows/kas-build\.yml))' ||
               run=false
           fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
