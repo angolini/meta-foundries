@@ -15,6 +15,7 @@ local_conf_header:
 
   foundries-fragments: |
     OE_FRAGMENTS += "meta-foundries/platform meta-foundries/containers meta-foundries/network"
+    OE_FRAGMENTS += "meta-foundries/foundries-sota-client meta-foundries/foundries-compose-app-manager"
 
   nfs-server: |
     RDEPENDS:packagegroup-core-full-cmdline-sys-services:remove = "nfs-utils"

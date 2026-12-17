@@ -88,6 +88,7 @@ configuration fragments it ships, from the distro configuration or
 
 ```text
 OE_FRAGMENTS += "meta-foundries/platform meta-foundries/containers meta-foundries/network"
+OE_FRAGMENTS += "meta-foundries/foundries-sota-client meta-foundries/foundries-compose-app-manager"
 ```
 
 or one at a time with `bitbake-config-build enable-fragment`:
@@ -97,6 +98,8 @@ or one at a time with `bitbake-config-build enable-fragment`:
 | `meta-foundries/platform` | The OTA client, registration tool and configuration daemon |
 | `meta-foundries/containers` | The compose-app manager, plus the Docker engine when meta-virtualization is present |
 | `meta-foundries/network` | NetworkManager as the only manager of the network links |
+| `meta-foundries/foundries-sota-client` | aktualizr-lite as `SOTA_CLIENT`; without it, meta-updater's aktualizr default applies |
+| `meta-foundries/foundries-compose-app-manager` | composectl as `COMPOSE_APP_MANAGER`; without it, the variable is empty |
 
 `bitbake-config-build list-fragments` describes each one. The distro has to
 add `sota` to `DISTRO_FEATURES` as well.
