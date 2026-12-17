@@ -3,14 +3,14 @@ header:
 overrides:
   repos:
     bitbake:
-      commit: f15f5ca8a3b9fe4ff00c99cfb0d6d3b29bea8120
+      commit: a9571f6fb93022b699a4babbc02e8e5d5fa10df7
     openembedded-core:
-      commit: 39019629a4ad25557f120ec98305a4a2ad6a8558
+      commit: 3c0c9fea37b22807bc31f92ecfbe89e50ceb0428
     meta-openembedded:
-      commit: 5817caadfceaf7a5b043046b56c9c85857903d5d
+      commit: 7acb8a66112b0627b7f17a9a617c4df153253c48
     meta-updater:
-      commit: 01651c43f98fbbf68657fedf39514aac61087446
+      commit: f47c08b1c167994557db2217d95dd6ba596483a3
     meta-virtualization:
-      commit: 89b00d096a432000766729cd721ae647af500112
+      commit: 6ca1126047ac0da92bb86667ec93b0df0c05879a
     meta-arm:
-      commit: 3aa2fc50b7573ef367d0bb356140727762279e0e
+      commit: 8c38e8f76ab8adb3c0df07352a146ecfb02e1f1f

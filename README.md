@@ -38,7 +38,7 @@ revision: HEAD
 
 ```text
 URI: https://github.com/uptane/meta-updater
-layers: meta-updater (collection "sota")
+layers: meta-updater
 branch: master
 revision: HEAD
 ```
@@ -52,14 +52,14 @@ This layer has an optional dependency on the meta-virtualization layer:
 
 ```text
 URI: https://git.yoctoproject.org/meta-virtualization
-layers: meta-virtualization (collection "virtualization-layer")
+layers: meta-virtualization
 branch: master
 revision: HEAD
 ```
 
 It is only required for container support: the Docker engine, Compose
 Apps, and the dockerd configuration and patches this layer applies. The
-recipes for it live under `dynamic-layers/virtualization-layer/` and are
+recipes for it live under `dynamic-recipes/meta-virtualization/` and are
 only parsed when meta-virtualization is in BBLAYERS. They also need
 `virtualization` in `DISTRO_FEATURES`, and the dockerd changes need
 `sota` there as well. An image with OS updates only does not need the
