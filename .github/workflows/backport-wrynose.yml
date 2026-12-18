@@ -1,11 +1,13 @@
 name: backport to wrynose
 
 on:
-  # pull_request_target gives the job a write token after the pull request
-  # is merged. The job only acts on merged pull requests and checks out the
-  # base repository, so no code from the pull request is ever run.
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
-    types: [closed, labeled]
+  # Second half of the wrynose backport, after backport-wrynose-request.yml.
+  # workflow_run always runs the workflow file from main with a write token.
+  # The job never runs code from the pull request: it reads the recorded
+  # number as data, checks it against the API and checks out main.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: ["backport to wrynose request"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       pull_request:
@@ -20,20 +22,87 @@ jobs:
       group: GHA-prd-foundriesio-SelfHosted-RG
       labels: [ self-hosted, qcom-u2404, amd64 ]
     name: backport to wrynose
-    # On merge with the label already set, or on the label set after the
-    # merge; a manual run names the pull request instead.
     if: >
       github.event_name == 'workflow_dispatch' || (
-        github.event.pull_request.merged &&
-        github.event.pull_request.base.ref == 'main' &&
-        contains(github.event.pull_request.labels.*.name, 'backport-wrynose') &&
-        (github.event.action == 'closed' || github.event.label.name == 'backport-wrynose')
+        github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.conclusion == 'success'
       )
     permissions:
+      actions: read
       contents: write
       pull-requests: write
     steps:
+      # The request workflow uploads an artifact only for a merged pull
+      # request with the label; any other run of it ends here.
+      - name: Look for a backport request
+        id: request
+        if: github.event_name == 'workflow_run'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: context.payload.workflow_run.id,
+              name: 'backport-request',
+            });
+            core.setOutput('found', data.total_count > 0 ? 'true' : 'false');
+
+      - name: Download the request
+        if: steps.request.outputs.found == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: backport-request
+          path: ${{ runner.temp }}/backport-request
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      # A pull request from a fork can change the request workflow, so the
+      # number in the artifact is not trusted: the pull request must have
+      # the head commit of the run that recorded it, be merged into main
+      # and carry the label.
+      - name: Check the pull request
+        id: pr
+        if: steps.request.outputs.found == 'true' || github.event_name == 'workflow_dispatch'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          DISPATCH_PR: ${{ inputs.pull_request }}
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const dispatch = context.eventName === 'workflow_dispatch';
+            const raw = dispatch
+              ? process.env.DISPATCH_PR
+              : fs.readFileSync(path.join(process.env.RUNNER_TEMP, 'backport-request', 'pr-number'), 'utf8');
+            const number = raw.trim();
+            if (!/^[0-9]+$/.test(number)) {
+              core.setFailed(`Not a pull request number: ${JSON.stringify(number)}`);
+              return;
+            }
+            const { data: pr } = await github.rest.pulls.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: Number(number),
+            });
+            if (!dispatch) {
+              if (pr.head.sha !== context.payload.workflow_run.head_sha) {
+                core.setFailed(`#${number} does not match the head commit of the request run`);
+                return;
+              }
+              if (!pr.merged || pr.base.ref !== 'main') {
+                core.setFailed(`#${number} is not merged into main`);
+                return;
+              }
+              if (!pr.labels.some((label) => label.name === 'backport-wrynose')) {
+                core.setFailed(`#${number} does not have the backport-wrynose label`);
+                return;
+              }
+            }
+            core.setOutput('number', number);
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: steps.pr.outputs.number != ''
         # The action pushes the backport branch with these credentials.
         # zizmor: ignore[artipacked]
 
@@ -42,10 +111,11 @@ jobs:
       # not push, leaves a comment on the merged pull request instead. CI on
       # the new pull request waits for a maintainer to approve the run.
       - name: Open the backport pull request
+        if: steps.pr.outputs.number != ''
         uses: korthout/backport-action@9dce6d167545b056008566103faa694b173d3b3f # v5.1.0
         with:
           label_pattern: '^backport-(wrynose)$'
-          source_pr_number: ${{ inputs.pull_request }}
+          source_pr_number: ${{ steps.pr.outputs.number }}
           branch_name: backport/${target_branch}/pr-${pull_number}
           pull_title: '[${target_branch}] ${pull_title}'
           pull_description: 'Backport of #${pull_number} to `${target_branch}`, cherry-picked with `-x`.'
