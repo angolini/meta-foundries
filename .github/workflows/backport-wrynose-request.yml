@@ -1,0 +1,42 @@
+name: backport to wrynose request
+
+# First half of the wrynose backport. GitHub blocks pull_request_target
+# on public repositories, so the backport runs in two workflows: this one
+# runs on pull_request with no permissions, also for pull requests from
+# forks, and only records the pull request number in an artifact. The
+# backport-wrynose.yml workflow picks it up on workflow_run, with the
+# workflow file from main and a write token.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [closed, labeled]
+
+permissions: {}
+
+jobs:
+  request:
+    runs-on:
+      group: GHA-prd-foundriesio-SelfHosted-RG
+      labels: [ self-hosted, qcom-u2404, amd64 ]
+    name: request a wrynose backport
+    # On merge with the label already set, or on the label set after the
+    # merge.
+    if: >
+      github.event.pull_request.merged &&
+      contains(github.event.pull_request.labels.*.name, 'backport-wrynose') &&
+      (github.event.action == 'closed' || github.event.label.name == 'backport-wrynose')
+    steps:
+      - name: Record the pull request number
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/backport-request"
+          echo "$PR_NUMBER" > "$RUNNER_TEMP/backport-request/pr-number"
+
+      - name: Upload the request
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: backport-request
+          path: ${{ runner.temp }}/backport-request/pr-number
+          retention-days: 1
