@@ -16,9 +16,7 @@ permissions: {}
 
 jobs:
   request:
-    runs-on:
-      group: GHA-prd-foundriesio-SelfHosted-RG
-      labels: [ self-hosted, qcom-u2404, amd64 ]
+    runs-on: ubuntu-latest
     name: request a wrynose backport
     # On merge with the label already set, or on the label set after the
     # merge.

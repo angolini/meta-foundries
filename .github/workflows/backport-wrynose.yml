@@ -18,9 +18,7 @@ permissions: {}
 
 jobs:
   backport:
-    runs-on:
-      group: GHA-prd-foundriesio-SelfHosted-RG
-      labels: [ self-hosted, qcom-u2404, amd64 ]
+    runs-on: ubuntu-latest
     name: backport to wrynose
     if: >
       github.event_name == 'workflow_dispatch' || (
