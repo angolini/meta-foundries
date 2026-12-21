@@ -5,13 +5,14 @@
 # value stops the build early and names the variable to fix.
 #
 # Errors: 'sota' missing from DISTRO_FEATURES, an empty variable listed in
-# FOUNDRIES_REQUIRED_VARS.
+# FOUNDRIES_REQUIRED_VARS, an empty COMPOSE_APP_MANAGER with
+# packagegroup-foundries-containers in IMAGE_INSTALL.
 # Warnings: a variable listed in FOUNDRIES_WARN_IF_UNSET is undefined.
 #
 # Enabled by the meta-foundries/foundries-sanity configuration fragment.
 
 # Variables that raise an error when empty.
-FOUNDRIES_REQUIRED_VARS ?= "SOTA_CLIENT COMPOSE_APP_MANAGER"
+FOUNDRIES_REQUIRED_VARS ?= "SOTA_CLIENT"
 FOUNDRIES_REQUIRED_VARS[doc] = "Variables the foundries-sanity class stops the parse on when they are empty."
 
 # Variables that raise a warning when undefined.
@@ -33,6 +34,14 @@ python foundries_sanity_eventhandler() {
     for var in (d.getVar('FOUNDRIES_REQUIRED_VARS') or '').split():
         if not (d.getVar(var) or '').strip():
             errors.append("%s is empty." % var)
+
+    # An image without the containers packagegroup takes no Apps, so an empty
+    # COMPOSE_APP_MANAGER is valid there.
+    if ('packagegroup-foundries-containers' in (d.getVar('IMAGE_INSTALL') or '').split()
+            and not (d.getVar('COMPOSE_APP_MANAGER') or '').strip()):
+        errors.append("COMPOSE_APP_MANAGER is empty, but IMAGE_INSTALL holds "
+                      "packagegroup-foundries-containers, which installs the "
+                      "compose-app manager it names.")
 
     for var in (d.getVar('FOUNDRIES_WARN_IF_UNSET') or '').split():
         if not d.getVar(var):
