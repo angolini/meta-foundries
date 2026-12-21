@@ -12,6 +12,9 @@ SRC_URI = "git://github.com/foundriesio/lmp-device-register.git;protocol=https;b
 
 FIO_DEVICE_API ?= "https://api.foundries.io/ota/devices/"
 FIO_OAUTH_API ?= "https://app.foundries.io/oauth"
+FIO_DEVICE_API[doc] = "Build-time default for the OTA device-registration API endpoint compiled into fio-device-register. On the device, the DEVICE_API environment variable overrides it."
+FIO_OAUTH_API[doc] = "Build-time default for the OAuth endpoint compiled into fio-device-register. On the device, the OAUTH_BASE environment variable overrides it."
+LMP_FACTORY_TAG[doc] = "Tag fio-device-register reads from /etc/os-release at registration time, restricting the device to Targets carrying it. The key name is fixed by the upstream binary, so it is spelled the same in the build configuration. Set it in the distro configuration along with OS_RELEASE_FIELDS += \"LMP_FACTORY_TAG\"; this layer leaves os-release alone to keep its signature stable, and ci/ sets a value for its own builds only. There is no environment variable fallback on the device, only the --tag (-t) option."
 
 PACKAGECONFIG ?= "${@bb.utils.contains('COMPOSE_APP_MANAGER', 'composectl', 'composeapp', '', d)} pkcs11"
 PACKAGECONFIG[composeapp] = "-DDOCKER_COMPOSE_APP=ON,-DDOCKER_COMPOSE_APP=OFF,"

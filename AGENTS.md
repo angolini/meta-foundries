@@ -257,7 +257,11 @@ Fixups within a patch series are not allowed. Correct a change in the commit
 that introduced it, so every commit in the series stands on its own and the
 history stays bisectable.
 
-## 8) Code comments
+## 8) Variable documentation
+
+A variable this layer defines carries its description as a `[doc]` flag next to its definition, in the recipe, class, include file, or fragment that sets it. [docs/VARIABLES.md](docs/VARIABLES.md) is the index of those variables. When a change adds, renames, or removes such a variable, or moves it to another file, update its `[doc]` flag and its row in `docs/VARIABLES.md` in the same commit.
+
+## 9) Code comments
 
 Comments explain **intent — the "why"** behind the code. They never narrate what the
 code does; that is recoverable by reading the code.

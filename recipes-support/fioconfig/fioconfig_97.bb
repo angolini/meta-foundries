@@ -37,6 +37,7 @@ FIOCONFIG_GO_TAGS = "\
     ${@bb.utils.contains('PACKAGECONFIG', 'actions', '', 'disable_remoteactions', d)} \
     ${@bb.utils.contains('PACKAGECONFIG', 'pkcs11', '', 'disable_pkcs11', d)} \
 "
+FIOCONFIG_GO_TAGS[doc] = "Go build tags for fioconfig, derived from its PACKAGECONFIG. Change the PACKAGECONFIG instead of setting this directly."
 
 GOBUILDFLAGS += "${@'-tags ' + ','.join(d.getVar('FIOCONFIG_GO_TAGS').split()) if d.getVar('FIOCONFIG_GO_TAGS').split() else ''}"
 GO_EXTRA_LDFLAGS = "-X ${GO_IMPORT}/internal.Commit=${SRCREV}"
@@ -47,6 +48,8 @@ FIOCONFIG_HANDLERS = "aktualizr-toml-update renew-client-cert"
 FIOCONFIG_HANDLERS += "${@bb.utils.contains('PACKAGECONFIG', 'vpn', 'factory-config-vpn', '', d)}"
 FIOCONFIG_HANDLERS += "${@bb.utils.contains('PACKAGECONFIG', 'actions', 'fioconfig-oneshot', '', d)}"
 FIOCONFIG_ACTIONS = "${@bb.utils.contains('PACKAGECONFIG', 'actions', 'diag reboot', '', d)}"
+FIOCONFIG_HANDLERS[doc] = "Names of the upstream contrib scripts fioconfig installs into /usr/share/fioconfig/handlers, the only directory fioconfig runs an OnChanged handler from unless started with --unsafe-handlers. Defaults to aktualizr-toml-update and renew-client-cert, plus factory-config-vpn with the vpn PACKAGECONFIG and fioconfig-oneshot with the actions PACKAGECONFIG. A distro shipping its own handler adds the script to the recipe and appends its name here."
+FIOCONFIG_ACTIONS[doc] = "Names of the upstream contrib scripts fioconfig installs into /usr/share/fioconfig/actions, the directory the daemon lists to tell the backend which remote actions this device offers. Defaults to diag and reboot with the actions PACKAGECONFIG, and is empty without it. Every action is reachable by any operator of the Factory, so a distro restricting that surface sets a shorter list."
 
 do_install:append() {
     install -d ${D}${systemd_system_unitdir}
