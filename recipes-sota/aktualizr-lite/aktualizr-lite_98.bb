@@ -24,6 +24,7 @@ inherit cmake pkgconfig systemd
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 PKCS11_ENGINE_PATH = "${libdir}/engines-3/pkcs11.so"
+PKCS11_ENGINE_PATH[doc] = "Path to the PKCS#11 engine aktualizr-lite loads, compiled in as -DPKCS11_ENGINE_PATH when the hsm PACKAGECONFIG is enabled. Defaults to the OpenSSL 3 engines directory under the library path. Distros pairing this layer with another OpenSSL build point it at the engine that build installs."
 
 PACKAGECONFIG ?= "libfyaml"
 PACKAGECONFIG[libfyaml] = ",,,libfyaml"
@@ -40,6 +41,7 @@ EXTRA_OECMAKE += "-DAKTUALIZR_VERSION=${@d.getVar('SRCREV')[:7]}"
 SYSTEMD_SERVICE:${PN} = "aktualizr-lite.service"
 
 COMPOSE_HTTP_TIMEOUT ?= "60"
+COMPOSE_HTTP_TIMEOUT[doc] = "Timeout in seconds the Docker Compose client uses, written into aktualizr-lite.service as the COMPOSE_HTTP_TIMEOUT environment variable. Defaults to 60."
 
 do_compile:append() {
     sed -e 's|@@COMPOSE_HTTP_TIMEOUT@@|${COMPOSE_HTTP_TIMEOUT}|g' \

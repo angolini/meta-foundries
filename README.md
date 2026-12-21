@@ -116,3 +116,5 @@ checks to run before submitting a pull request.
 Detailed usage, build, and testing instructions live in the [`docs/`](docs/)
 directory. [`docs/COMPONENTS.md`](docs/COMPONENTS.md) lists what the layer
 ships and where each component comes from.
+[`docs/VARIABLES.md`](docs/VARIABLES.md) lists the variables that
+change what the layer builds and the file that sets each one.

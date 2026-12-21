@@ -23,6 +23,8 @@ GO_INSTALL = "${GO_IMPORT}/cmd/composectl"
 
 COMPOSE_APP_STORE_ROOT ?= "/var/sota/reset-apps"
 COMPOSE_APP_COMPOSE_ROOT ?= "/var/sota/compose-apps"
+COMPOSE_APP_STORE_ROOT[doc] = "Directory composectl compiles in as its blob store for fetched Apps, where aktualizr-lite expects the reset-apps content. Defaults to /var/sota/reset-apps, under the storage directory the aktualizr-lite tmpfiles entry creates. A distro moving the sota storage sets this to match."
+COMPOSE_APP_COMPOSE_ROOT[doc] = "Directory composectl compiles in as the location it writes App compose projects to, where aktualizr-lite expects to find them. Defaults to /var/sota/compose-apps, under the storage directory the aktualizr-lite tmpfiles entry creates. A distro moving the sota storage sets this to match."
 
 GO_EXTRA_LDFLAGS = "\
     -X '${GO_IMPORT}/cmd/composectl/cmd.storeRoot=${COMPOSE_APP_STORE_ROOT}' \
