@@ -6,7 +6,7 @@ Variables that change what this layer builds, with the file that sets each one. 
 
 Set these in the distro configuration or `local.conf`. The defaults below are what the layer uses when nothing else sets them.
 
-The recipes assign `PKCS11_ENGINE_PATH`, `FIOCONFIG_HANDLERS`, and `FIOCONFIG_ACTIONS` with `=`, which replaces a plain value from the configuration. Set those three with a recipe override, for example `FIOCONFIG_ACTIONS:pn-fioconfig = "diag"`, or in a bbappend.
+The `fioconfig` recipe assigns `FIOCONFIG_HANDLERS` with `=`, so a plain value or `+=` from the configuration has no effect. Add a handler with `FIOCONFIG_HANDLERS:append = " my-handler"`.
 
 | Variable | Default | Defined in | What It Controls |
 |----------|---------|------------|------------------|

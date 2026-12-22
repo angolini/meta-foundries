@@ -23,7 +23,7 @@ inherit cmake pkgconfig systemd
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
-PKCS11_ENGINE_PATH = "${libdir}/engines-3/pkcs11.so"
+PKCS11_ENGINE_PATH ?= "${libdir}/engines-3/pkcs11.so"
 PKCS11_ENGINE_PATH[doc] = "Path to the PKCS#11 engine aktualizr-lite loads, compiled in as -DPKCS11_ENGINE_PATH when the hsm PACKAGECONFIG is enabled. Defaults to the OpenSSL 3 engines directory under the library path. Distros pairing this layer with another OpenSSL build point it at the engine that build installs."
 
 PACKAGECONFIG ?= "libfyaml"
