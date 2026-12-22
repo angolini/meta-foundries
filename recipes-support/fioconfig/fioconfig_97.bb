@@ -43,7 +43,7 @@ SYSTEMD_SERVICE:${PN} = "fioconfig.service fioconfig-extract.service fioconfig.p
 FIOCONFIG_HANDLERS = "aktualizr-toml-update renew-client-cert"
 FIOCONFIG_HANDLERS += "${@bb.utils.contains('PACKAGECONFIG', 'vpn', 'factory-config-vpn', '', d)}"
 FIOCONFIG_HANDLERS += "${@bb.utils.contains('PACKAGECONFIG', 'actions', 'fioconfig-oneshot', '', d)}"
-FIOCONFIG_ACTIONS = "${@bb.utils.contains('PACKAGECONFIG', 'actions', 'diag reboot', '', d)}"
+FIOCONFIG_ACTIONS ?= "${@bb.utils.contains('PACKAGECONFIG', 'actions', 'diag reboot', '', d)}"
 
 do_install:append() {
     install -d ${D}${systemd_system_unitdir}
