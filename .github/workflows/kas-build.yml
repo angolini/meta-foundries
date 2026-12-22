@@ -124,10 +124,22 @@ jobs:
           deploy_dir="${KAS_WORK_DIR}/build/tmp/deploy/images/${{ matrix.target }}"
           uploads_dir=./uploads/${{ matrix.target }}
           mkdir -p "$uploads_dir"
-          # secureboot emits optee/ and trusted-firmware-a/ subdirs, so recurse.
-          # ostree_repo is thousands of loose objects, one upload each.
-          find "$deploy_dir" -mindepth 1 -maxdepth 1 ! -name ostree_repo \
-            -exec cp -v -r --dereference {} "$uploads_dir"/ \;
+          if [ "${{ matrix.target }}" = uno-q ]; then
+            # Publish each file once, under its link name. The qcomflash tarball
+            # holds the rootfs, the ESP and vmlinux.
+            find "$deploy_dir" -maxdepth 1 -type l ! -name '*--*' \
+              ! -name '*.qcomflash' ! -name '*.ota-ext4' ! -name '*.ota-esp' \
+              ! -name 'vmlinux*' ! -name 'Image-*.bin' ! -name 'Image.gz-*.bin' \
+              -exec cp -v --dereference {} "$uploads_dir"/ \;
+            find "$deploy_dir" -maxdepth 1 -type f \
+              \( -name '*.efi' -o -name 'dtb-*.vfat' \) \
+              -exec cp -v {} "$uploads_dir"/ \;
+          else
+            # secureboot emits optee/ and trusted-firmware-a/ subdirs, so recurse.
+            # ostree_repo is thousands of loose objects, one upload each.
+            find "$deploy_dir" -mindepth 1 -maxdepth 1 ! -name ostree_repo \
+              -exec cp -v -r --dereference {} "$uploads_dir"/ \;
+          fi
           cp -v kas-build.yml "$uploads_dir"/
 
       - name: Set S3 object tag
