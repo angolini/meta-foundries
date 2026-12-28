@@ -29,7 +29,7 @@ tests in order:
 
 The update and reboot checks also fail when a Target is downloaded more than
 once. That is how an install redone after the reboot shows up. One cause is
-a client looking for its deployments under the wrong ostree OS name.
+a client looking for its deployments under the wrong OSTree OS name.
 
 The server runs with test-mode authentication. Registration and `fiocli`
 take a token in place of the browser approval the guide uses.

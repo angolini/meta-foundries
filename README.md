@@ -62,7 +62,7 @@ Apps, and the dockerd configuration and patches this layer applies. The
 recipes for it live under `dynamic-recipes/meta-virtualization/` and are
 only parsed when meta-virtualization is in BBLAYERS. They also need
 `virtualization` in `DISTRO_FEATURES`, and the dockerd changes need
-`sota` there as well. An image with OS updates only does not need the
+`sota` there as well. An OS-only image, without Apps, does not need the
 layer.
 
 This layer has an optional dependency on the meta-arm layer:

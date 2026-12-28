@@ -23,7 +23,7 @@ The `fioconfig` recipe assigns `FIOCONFIG_HANDLERS` with `=`, so a plain value o
 | `DOCKER_MAX_CONCURRENT_DOWNLOADS` | `3` | [`docker-moby-foundries.inc`](../dynamic-recipes/meta-virtualization/recipes-containers/docker/docker-moby-foundries.inc) | `max-concurrent-downloads` in the default `daemon.json` |
 | `DOCKER_MAX_DOWNLOAD_ATTEMPTS` | `5` | [`docker-moby-foundries.inc`](../dynamic-recipes/meta-virtualization/recipes-containers/docker/docker-moby-foundries.inc) | `max-download-attempts` in the default `daemon.json` |
 
-An empty `COMPOSE_APP_MANAGER` means an image without Apps: the device takes OS updates only, and `fio-device-register` is built without App support.
+An empty `COMPOSE_APP_MANAGER` means an OS-only image, without Apps: the device takes OS updates only, and `fio-device-register` is built without App support.
 
 `SOTA_CLIENT` is a meta-updater variable: this layer only overrides its default through the `meta-foundries/platform` fragment.
 
@@ -35,7 +35,7 @@ This layer reads these or depends on their value, but another layer or the distr
 |----------|--------------------|---------------------|
 | `DISTRO_FEATURES` | Distro configuration | Must hold `sota`. With `virtualization` as well, the Docker engine gets the configuration and patches of [`docker-moby-foundries.inc`](../dynamic-recipes/meta-virtualization/recipes-containers/docker/docker-moby-foundries.inc) |
 | `LMP_FACTORY_TAG` | Distro configuration; documented in [`fio-device-register_97.bb`](../recipes-sota/fio-device-register/fio-device-register_97.bb) | Tag `fio-device-register` reads from `/etc/os-release` at registration time. Set it with `OS_RELEASE_FIELDS += "LMP_FACTORY_TAG"`; this layer does not touch `os-release`. The [CI of this layer](../ci/include/base.yml) sets a value for its own builds only |
-| `OSTREE_OSNAME` | [meta-updater](https://github.com/uptane/meta-updater), defaults to `nodistro` | Name of the ostree deployment. A device keeps the name it was flashed with, so set it before flashing the first device of a fleet |
+| `OSTREE_OSNAME` | [meta-updater](https://github.com/uptane/meta-updater), defaults to `nodistro` | Name of the OSTree deployment. A device keeps the name it was flashed with, so set it before flashing the first device of a fleet |
 
 ## Internal Variables
 
