@@ -23,6 +23,8 @@ The `fioconfig` recipe assigns `FIOCONFIG_HANDLERS` with `=`, so a plain value o
 | `DOCKER_MAX_CONCURRENT_DOWNLOADS` | `3` | [`docker-moby-foundries.inc`](../dynamic-recipes/meta-virtualization/recipes-containers/docker/docker-moby-foundries.inc) | `max-concurrent-downloads` in the default `daemon.json` |
 | `DOCKER_MAX_DOWNLOAD_ATTEMPTS` | `5` | [`docker-moby-foundries.inc`](../dynamic-recipes/meta-virtualization/recipes-containers/docker/docker-moby-foundries.inc) | `max-download-attempts` in the default `daemon.json` |
 
+An empty `COMPOSE_APP_MANAGER` means an image without Apps: the device takes OS updates only, and `fio-device-register` is built without App support.
+
 `SOTA_CLIENT` is a meta-updater variable: this layer only overrides its default through the `meta-foundries/platform` fragment.
 
 ## Variables Set Outside This Layer
